@@ -57,6 +57,68 @@ The response data should be a list of JSON objects representing the actual Data 
 * For constant sync in the background, add the queuedjobs module, and create the "SyncrotronJob", which will perform a sync every 5 minutes. 
 
 
+## Common gotchas
+
+* If you run a sync and nothing comes across, make sure your system identifiers are different! You may need to reset it in the DB to '' (it'll regenerate when you save the Settings again). This typically happens in test systems where a DB has been copied
+* Make sure the user token you're using has read access to the sync'd data objects
+
+
+
+## Sample data model
+
+```php
+
+
+/**
+ * @author marcus
+ */
+class Player extends DataObject
+{
+    private static $db = array(
+        'Name'      => 'Varchar(128)',
+        'Number'    => 'Int',
+    );
+    
+    private static $has_one = array(
+        'CurrentTeam'       => 'Team',
+    );
+    
+    private static $many_many = array(
+        'PastTeams'     => 'Team',
+    );
+}
+
+class Team extends DataObject 
+{
+    private static $db = array(
+        'Name'      => 'Varchar(128)',
+        'City'      => 'Varchar(128)',
+    );
+    
+    private static $has_many = array(
+        'Players'       => 'Player',
+    );
+}
+
+
+/**
+ * @author marcus
+ */
+class TeamAdmin extends ModelAdmin
+{
+    private static $menu_title = 'Teams';
+    private static $url_segment = 'teams';
+    private static $managed_models = array('Team', 'Player');
+}
+
+
+```
+
+
+
+
+## Sample data response
+
 ```json
 {
    "response":[
@@ -218,55 +280,4 @@ The response data should be a list of JSON objects representing the actual Data 
       }
    ]
 }
-```
-
-
-## Sample data model
-
-```php
-
-
-/**
- * @author marcus
- */
-class Player extends DataObject
-{
-    private static $db = array(
-        'Name'      => 'Varchar(128)',
-        'Number'    => 'Int',
-    );
-    
-    private static $has_one = array(
-        'CurrentTeam'       => 'Team',
-    );
-    
-    private static $many_many = array(
-        'PastTeams'     => 'Team',
-    );
-}
-
-class Team extends DataObject 
-{
-    private static $db = array(
-        'Name'      => 'Varchar(128)',
-        'City'      => 'Varchar(128)',
-    );
-    
-    private static $has_many = array(
-        'Players'       => 'Player',
-    );
-}
-
-
-/**
- * @author marcus
- */
-class TeamAdmin extends ModelAdmin
-{
-    private static $menu_title = 'Teams';
-    private static $url_segment = 'teams';
-    private static $managed_models = array('Team', 'Player');
-}
-
-
 ```
