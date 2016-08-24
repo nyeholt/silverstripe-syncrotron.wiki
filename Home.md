@@ -48,7 +48,13 @@ Injector:
 * Make sure to create some sample data - a couple of teams, a few players on each team
 * Open /jsonservice/syncrotron/listUpdates?since=2016-08-01&system=123
 
-The response data should be a list of JSON objects representing the actual Data Objects, but also the relationships between those objects. 
+The response data should be a list of JSON objects representing the actual Data Objects, but also the relationships between those objects. (see JSON output below)
+
+
+### Running the sync
+
+* From the _receiving_ system, open a remote sync node and hit the 'sync' button to ensure a syncronisation happens. You can manually set the 'last sync date' to somewhere in the past if you want to re-run things to ensure they load properly
+* For constant sync in the background, add the queuedjobs module, and create the "SyncrotronJob", which will perform a sync every 5 minutes. 
 
 
 ```json
