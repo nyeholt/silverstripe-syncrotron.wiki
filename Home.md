@@ -9,6 +9,23 @@ There's two main bits of configuration you'll need to provide
 
 For the data model down below, the following configuration is defined
 
+```yml
+Team:
+  extensions:
+    - SyncroableExtension
+Player:
+  extensions:
+    - SyncroableExtension
+    
+Injector:
+  SyncrotronService:
+    properties: 
+      syncListTypes: 
+        - Team
+        - Player
+
+```
+
 
 
 ### Setting up the nodes in the sync
@@ -25,7 +42,13 @@ For the data model down below, the following configuration is defined
 * Add in the System ID and user token from before
 * The Node URL is just the top level URL to the system, including hostname, minus the trailing slash
 
+### Testing the change source output
 
+* Login to the 'source' system
+* Make sure to create some sample data - a couple of teams, a few players on each team
+* Open /jsonservice/syncrotron/listUpdates?since=2016-08-01&system=123
+
+The response data should be a list of JSON objects 
 
 
 ## Sample data model
