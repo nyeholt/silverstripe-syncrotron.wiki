@@ -32,7 +32,6 @@ For the data model down below, the following configuration is defined
 
 ```php
 
-<?php
 
 /**
  * @author marcus
@@ -77,3 +76,4 @@ class TeamAdmin extends ModelAdmin
 }
 
 
+```
